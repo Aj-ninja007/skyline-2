@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skyline Residency</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f5f7fa;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.6)),
+      url('sky-2.png') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px 20px;
+      position:relative;
+    }
+
+    .hero-content{
+      max-width:900px;
+      color:#fff;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero h1{
+      font-size:75px;
+      font-weight:700;
+      margin-bottom:20px;
+      letter-spacing:2px;
+      line-height:1.1;
+    }
+
+    .hero p{
+      font-size:24px;
+      margin-bottom:35px;
+      color:#f1f1f1;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:8px;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:600;
+      transition:.4s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:#ff9800;
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:#ff7b00;
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      background:#25D366;
+      color:#fff;
+    }
+
+    .btn-secondary:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-brochure{
+      background:#fff;
+      color:#111;
+    }
+
+    .btn-brochure:hover{
+      background:#f1f1f1;
+      transform:translateY(-3px);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:90px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:60px;
+      color:#111;
+      position:relative;
+    }
+
+    .section-title::after{
+      content:'';
+      width:90px;
+      height:4px;
+      background:#ff9800;
+      position:absolute;
+      bottom:-15px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:10px;
+    }
+
+    /* INFO BOX */
+
+    .info-box{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#fff;
+      padding:35px 25px;
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:.4s;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card h3{
+      font-size:28px;
+      color:#ff9800;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.8;
+    }
+
+    /* FEATURES */
+
+    .features{
+      background:#111827;
+      color:#fff;
+    }
+
+    .features .section-title{
+      color:#fff;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .feature{
+      background:#1f2937;
+      padding:30px;
+      border-radius:16px;
+      transition:.4s;
+    }
+
+    .feature:hover{
+      background:#ff9800;
+      transform:translateY(-5px);
+    }
+
+    .feature h4{
+      margin-bottom:12px;
+      font-size:22px;
+    }
+
+    /* LOCATION */
+
+    .location-box{
+      background:#fff;
+      padding:45px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      text-align:center;
+    }
+
+    .location-box p{
+      font-size:18px;
+      margin-bottom:18px;
+      color:#555;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      border-radius:18px;
+      transition:.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* HIGHLIGHT */
+
+    .highlight{
+      background:
+      linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop') center/cover;
+      padding:90px 20px;
+      text-align:center;
+      color:#fff;
+    }
+
+    .highlight h2{
+      font-size:52px;
+      margin-bottom:20px;
+    }
+
+    .highlight p{
+      font-size:22px;
+      max-width:800px;
+      margin:auto;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      background:#fff;
+    }
+
+    .contact-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .contact-info{
+      background:#111827;
+      color:#fff;
+      padding:45px;
+      border-radius:20px;
+    }
+
+    .contact-info h3{
+      font-size:34px;
+      margin-bottom:20px;
+    }
+
+    .contact-info p{
+      margin-bottom:15px;
+      font-size:18px;
+      color:#ddd;
+    }
+
+    iframe{
+      width:100%;
+      height:650px;
+      border:none;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:#fff;
+      text-align:center;
+      padding:25px;
+      font-size:15px;
+    }
+
+    /* FLOATING WHATSAPP */
+
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#25D366;
+      color:#fff;
+      text-decoration:none;
+      padding:16px 25px;
+      border-radius:50px;
+      font-weight:600;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+      z-index:999;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:48px;
+      }
+
+      .hero p{
+        font-size:19px;
+      }
+
+      .section-title{
+        font-size:34px;
+      }
+
+      .highlight h2{
+        font-size:38px;
+      }
+
+      .contact-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      iframe{
+        height:550px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <div class="hero-content">
+
+      <h1>Skyline Residency</h1>
+
+      <p>
+        Premium Luxury Living with Modern Infrastructure & Elegant Lifestyle
+      </p>
+
+      <div class="hero-btns">
+
+        <a href="#contact" class="btn btn-primary">
+          Book Site Visit
+        </a>
+
+        <a href="https://wa.me/919811135838"
+           target="_blank"
+           class="btn btn-secondary">
+           WhatsApp Now
+        </a>
+
+        <!-- PDF BROCHURE -->
+
+        <a href="https://drive.google.com/file/d/1U1kaTJ7m4vKxCgjdIFjh9mFV1K56pTXp/view?usp=sharing"
+           target="_blank"
+           class="btn btn-brochure">
+
+           📄 Get Free Brochure
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- OVERVIEW -->
+
+  <section>
+
+    <h2 class="section-title">
+      Project Overview
+    </h2>
+
+    <div class="info-box">
+
+      <div class="card">
+        <h3>Luxury Homes</h3>
+        <p>
+          Beautifully designed premium homes with modern architecture and elegant interiors.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Prime Location</h3>
+        <p>
+          Located at one of the fastest growing residential destinations with excellent connectivity.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Modern Lifestyle</h3>
+        <p>
+          Experience comfort, security and premium lifestyle amenities for your family.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRICE DETAILS -->
+
+<section>
+
+  <h2 class="section-title">
+    Price Details
+  </h2>
+
+  <div class="info-box">
+
+    <!-- 2 BHK -->
+
+    <div class="card">
+
+      <h3>2 BHK</h3>
+
+      <p style="font-size:20px; font-weight:600; color:#111;">
+        1150 Sq.ft
+      </p>
+
+      <br>
+
+      <p>
+        Premium Spacious 2 BHK Homes with Modern Layout & Elegant Design.
+      </p>
+
+      <br>
+
+      <p style="
+      font-size:24px;
+      color:#ff9800;
+      font-weight:700;
+      ">
+
+        ₹5700 / Sq.ft
+
+      </p>
+
+    </div>
+
+    <!-- 3 BHK -->
+
+    <div class="card">
+
+      <h3>3 BHK</h3>
+
+      <p style="font-size:20px; font-weight:600; color:#111;">
+        1350 Sq.ft
+      </p>
+
+      <br>
+
+      <p>
+        Luxury 3 BHK Builder Floors Designed for Premium Family Living.
+      </p>
+
+      <br>
+
+      <p style="
+      font-size:24px;
+      color:#ff9800;
+      font-weight:700;
+      ">
+
+        ₹5700 / Sq.ft
+
+      </p>
+
+    </div>
+
+    <!-- OFFER -->
+
+    <div class="card">
+
+      <h3>Special Offer</h3>
+
+   
+<p>
+🏡 Book Your Dream Home Today & Enjoy One Time Payment Benefits with Fully Furnished Apartments, Luxury Lifestyle Amenities, 24x7 Security, CCTV Monitoring, Power Backup, Spacious Parking, Modern Club House & Prime Location Connectivity.
+</p>
+
+
+      <br>
+
+      <p style="
+      font-size:22px;
+      color:#25D366;
+      font-weight:700;
+      ">
+
+        Book Your Site Visit Today
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  <!-- AMENITIES -->
+
+
+  <section class="features">
+
+    <h2 class="section-title">
+      Premium Amenities
+    </h2>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <h4>🏢 Grand Entrance</h4>
+        <p>Beautiful modern gated entrance for a premium first impression.</p>
+      </div>
+
+      <div class="feature">
+        <h4>🚗 Parking Space</h4>
+        <p>Wide & secure parking area for residents and visitors.</p>
+      </div>
+
+      <div class="feature">
+        <h4>🌳 Green Environment</h4>
+        <p>Fresh open surroundings with landscaped spaces.</p>
+      </div>
+
+      <div class="feature">
+        <h4>🔒 24x7 Security</h4>
+        <p>Safe & secure living environment for your family.</p>
+      </div>
+
+      <div class="feature">
+        <h4>⚡ Modern Infrastructure</h4>
+        <p>Quality construction with advanced facilities.</p>
+      </div>
+
+      <div class="feature">
+        <h4>🏡 Spacious Homes</h4>
+        <p>Smartly planned homes with natural light & ventilation.</p>
+      </div>
+       <div class="feature">
+        <h4>🏋️ Gymnasium</h4>
+          <p>Fully equipped fitness center for healthy lifestyle.</p>
+      </div>
+
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section>
+
+    <h2 class="section-title">
+      Project Gallery
+    </h2>
+
+    <div class="gallery">
+
+      <img src="gym.png" alt="gym">
+      <img src="club.png" alt="club">
+      <img src="cctv.png" alt="cctv">
+      <img src="indoregame.png" alt="indoregame">
+      <img src="parking.png" alt="parking">
+   
+
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- LOCATION -->
+
+  <section>
+
+    <h2 class="section-title">
+      Prime Location Advantage
+    </h2>
+
+    <div class="location-box">
+
+      <p>
+        📍 Surya Elegance – Premium Residential Project
+      </p>
+
+      <p>
+        ✔ Excellent Connectivity to Main Roads & City Areas
+      </p>
+
+      <p>
+        ✔ Schools, Hospitals, Markets & Daily Needs Nearby
+      </p>
+
+      <p>
+        ✔ High Growth Investment Opportunity
+      </p>
+
+      <p>
+        ✔ Peaceful & Modern Lifestyle Destination
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- HIGHLIGHT -->
+
+  <div class="highlight">
+
+    <h2>Limited Units Available</h2>
+
+    <p>
+      Book Your Dream Home Today & Get Premium Lifestyle Benefits with Attractive Pricing.
+    </p>
+
+  </div>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <h2 class="section-title">
+      Enquiry Form
+    </h2>
+
+    <div class="contact-wrapper">
+
+      <div class="contact-info">
+
+        <h3>Get In Touch</h3>
+
+        <p>
+          📞 Call Now: 9811135838
+        </p>
+
+        <p>
+          📞 Support: 9718667554
+        </p>
+
+        <p>
+          📍 Schedule Your Free Site Visit Today
+        </p>
+
+        <p>
+          💬 Quick Response on WhatsApp
+        </p>
+
+      </div>
+
+      <!-- GOOGLE FORM -->
+
+      <iframe 
+      src="https://docs.google.com/forms/d/e/1FAIpQLSc0d1XlfwRqpOB4MHPGncVtBAx58EWOn-WH1SZjqg0TNS2-Ew/viewform?embedded=true"
+      width="100%" 
+      height="650" 
+      frameborder="0" 
+      marginheight="0" 
+      marginwidth="0">
+
+      Loading…
+
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- LOCATION -->
+
+<section>
+
+  <h2 class="section-title">
+    Site Location
+  </h2>
+
+  <div class="location-box">
+
+    <p>
+      📍 Skyline Residency, Surya Elegance,
+      Near ABES Engineering College,
+      Opp. Viswa Bharti Public School,
+      Ghaziabad - 201009, U.P.
+    </p>
+
+    <p>
+      ✔ Easy Connectivity to Noida, Delhi NCR & NH-24
+    </p>
+
+    <p>
+      ✔ Nearby Schools, Hospitals, Markets & Daily Essentials
+    </p>
+
+    <p>
+      ✔ Premium Residential & Investment Destination
+    </p>
+
+    <p>
+      ✔ Peaceful Environment with Modern Lifestyle
+    </p>
+
+    <br><br>
+
+    <!-- GOOGLE MAP -->
+
+    <iframe
+      src="https://www.google.com/maps?q=ABES+Engineering+College+Ghaziabad&output=embed"
+      width="100%"
+      height="450"
+      style="border:0; border-radius:20px;"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+
+    <br><br>
+
+    <!-- LOCATION BUTTON -->
+
+    <a href="https://maps.google.com/?q=ABES+Engineering+College+Ghaziabad"
+       target="_blank"
+       class="btn btn-primary">
+
+       📍 Open Site Location
+
+    </a>
+
+    <br><br><br>
+
+    <!-- MARKETED BY -->
+
+    <div style="
+      background:#111827;
+      color:#fff;
+      padding:30px;
+      border-radius:20px;
+      margin-top:20px;
+    ">
+
+      <h3 style="margin-bottom:15px; font-size:28px;">
+        Marketed By
+      </h3>
+
+      <p style="margin-bottom:10px;">
+        Regal Homez
+      </p>
+
+      <p style="margin-bottom:10px;">
+        D-59, Sector-63, Noida-201301, U.P.
+      </p>
+
+<p style="margin-bottom:10px;">
+
+📞 
+<a href="tel:+911205058559" 
+style="color:#fff;text-decoration:none;">
+
++91 120 505 8559
+
+</a>
+
+</p>
+
+<p>
+
+✉ 
+<a href="mailto:info@regalhomez.com" 
+style="color:#fff;text-decoration:none;">
+
+info@regalhomez.com
+
+</a>
+
+</p>
+
+
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    Skyline Residency© 2026 | All Rights Reserved by pagenest
+  </footer>
+
+  <!-- WHATSAPP -->
+
+  <a href="https://wa.me/919811135838"
+     target="_blank"
+     class="whatsapp">
+
+     WhatsApp
+
+  </a>
+
+</body>
+</html>
